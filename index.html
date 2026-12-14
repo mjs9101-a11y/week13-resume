@@ -1,51 +1,102 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" ng-app="resumeApp">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Resume</title>
+    <title>Michael Six | Resume</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <script src="script.js" defer></script>
 </head>
-<body>
-    <!-- Header Section -->
+<body ng-controller="ResumeController as page">
     <header>
-        <h1>Your Name</h1>
+        <h1>Michael Six</h1>
         <h2>Software Engineer</h2>
-        <p>Your Location</p>
+        <p>Mineral Point, Pennsylvania</p>
     </header>
 
-    <!-- About Me Section -->
-    <section class="about-section">
-        <h2 class="section-title">Hey, I'm [Your Name]</h2>
-        <div class="about-content">
-            <img src="https://via.placeholder.com/150" alt="Profile Picture" class="profile-pic">
-            <div class="about-text">
-                <p>I'm a software engineer with experience in [your skills].</p>
-                <p>Previously, I worked on [your past experience].</p>
-                <p>In my free time, I like to [your hobbies].</p>
-            </div>
-        </div>
-    </section>
+    <main>
+        <nav class="section-nav" aria-label="Resume sections">
+            <button type="button" id="overview-tab"
+                    aria-controls="overview-panel"
+                    ng-class="{ 'active': page.activeSection === 'overview' }"
+                    ng-attr-aria-pressed="{{ page.activeSection === 'overview' }}"
+                    ng-click="page.showSection('overview')">
+                Overview
+            </button>
+            <button type="button" id="projects-tab"
+                    aria-controls="projects-panel"
+                    ng-class="{ 'active': page.activeSection === 'projects' }"
+                    ng-attr-aria-pressed="{{ page.activeSection === 'projects' }}"
+                    ng-click="page.showSection('projects')">
+                Previous Projects
+            </button>
+            <button type="button" id="contact-tab"
+                    aria-controls="contact-panel"
+                    ng-class="{ 'active': page.activeSection === 'contact' }"
+                    ng-attr-aria-pressed="{{ page.activeSection === 'contact' }}"
+                    ng-click="page.showSection('contact')">
+                Contact
+            </button>
+        </nav>
 
-    <!-- Connect with Me Section -->
-    <section class="links-section">
-        <h2>Connect with Me</h2>
-        <div class="links-container">
-            <div class="link-item">
-                <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" class="circle-image" id="linkedin">
-                <p>LinkedIn</p>
+        <section class="content-panel about-section" id="overview-panel"
+                 aria-labelledby="overview-tab"
+                 ng-show="page.activeSection === 'overview'">
+            <h2 class="section-title">Hey, I'm Michael Six</h2>
+            <div class="about-content">
+                <img src="20240919_153653.jpg" alt="Michael Six profile photo" class="profile-pic">
+                <div class="about-text">
+                    <p>I'm a software engineer who enjoys turning ideas into useful digital experiences. I work with HTML, CSS, JavaScript, and other programming languages to build and refine websites and software.</p>
+                    <p>My previous work has included databases, websites, and software projects. This range of experience has helped me understand how interfaces, application logic, and organized data come together to support a solution.</p>
+                    <p>Outside of engineering, I enjoy creative pursuits such as art and music. They give me another way to explore ideas and bring curiosity and creativity to the work I do.</p>
+                </div>
             </div>
-            <div class="link-item">
-                <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub" class="circle-image" id="github">
-                <p>GitHub</p>
-            </div>
-            <div class="link-item">
-                <img src="https://cdn-icons-png.flaticon.com/512/3095/3095181.png" alt="Portfolio" class="circle-image" id="portfolio">
-                <p>Portfolio</p>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <script src="script.js"></script>
+        <section class="content-panel projects-section" id="projects-panel"
+                 aria-labelledby="projects-tab"
+                 ng-show="page.activeSection === 'projects'">
+            <h2 class="section-title">Previous Projects</h2>
+            <div class="project-list">
+                <article class="project-card" ng-repeat="project in page.projects">
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description }}</p>
+                    <p class="project-tools"><strong>Focus:</strong> {{ project.focus }}</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-panel contact-section" id="contact-panel"
+                 aria-labelledby="contact-tab"
+                 ng-show="page.activeSection === 'contact'">
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="contact-link">
+                Connect on
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </p>
+            <form class="contact-form" ng-submit="page.noteFormDemo()">
+                <label for="contact-name">Name</label>
+                <input id="contact-name" name="name" type="text" ng-model="page.contact.name" required>
+
+                <label for="contact-email">Email</label>
+                <input id="contact-email" name="email" type="email" ng-model="page.contact.email" required>
+
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" rows="5"
+                          ng-model="page.contact.message" required></textarea>
+
+                <button class="submit-button" type="submit">Submit</button>
+                <p class="form-note" ng-show="page.formNotice" role="status">{{ page.formNotice }}</p>
+            </form>
+        </section>
+    </main>
+    <button class="export-button" type="button" aria-label="Export to PDF"
+            ng-click="page.exportToPdf()">
+        <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+            <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3"></path>
+        </svg>
+        <span>Export to PDF</span>
+    </button>
 </body>
 </html>
